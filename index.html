@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meztli Isai Torres | My Story</title>
+  <meta name="description" content="A personal story website for Meztli Isai Torres and the TCU Freedom of Expression prompt." />
+  <style>
+    :root {
+      --purple: #4d1979;
+      --cream: #faf7f0;
+      --card: rgba(255,255,255,.84);
+      --text: #221b16;
+      --muted: #5d5048;
+      --line: rgba(77,25,121,.15);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .hero-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 8% 8%, rgba(190,150,235,.45), transparent 28rem),
+        radial-gradient(circle at 94% 20%, rgba(245,198,93,.35), transparent 25rem),
+        radial-gradient(circle at 50% 90%, rgba(255,180,180,.32), transparent 30rem),
+        var(--cream);
+    }
+
+    nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 18px;
+      background: var(--purple);
+      color: white;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 35px rgba(77,25,121,.25);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--purple); }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 42px;
+      align-items: center;
+      padding-top: 50px;
+      padding-bottom: 80px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.72);
+      color: var(--purple);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(0,0,0,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    h1 {
+      margin: 18px 0 20px;
+      font-size: clamp(48px, 7vw, 84px);
+      line-height: .96;
+      letter-spacing: -.055em;
+    }
+
+    .hero p {
+      max-width: 690px;
+      font-size: 19px;
+      color: #463a33;
+    }
+
+    .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 18px;
+      padding: 16px 22px;
+      font-weight: 800;
+      border: 1px solid var(--line);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); box-shadow: 0 14px 35px rgba(0,0,0,.08); }
+    .button.primary { background: var(--purple); color: white; border-color: var(--purple); }
+    .button.secondary { background: rgba(255,255,255,.7); color: var(--purple); }
+
+    .hero-card, .card, .value-box {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 32px;
+      box-shadow: 0 20px 70px rgba(56,38,20,.08);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card { padding: 22px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hero-grid img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 24px;
+    }
+
+    .hero-grid img:nth-child(3),
+    .hero-grid img:nth-child(4) {
+      height: 165px;
+    }
+
+    .theme-box {
+      margin-top: 18px;
+      padding: 28px;
+      border-radius: 26px;
+      background: var(--purple);
+      color: white;
+    }
+
+    .theme-box p { color: rgba(255,255,255,.86); margin: 10px 0 0; font-size: 16px; }
+    .theme-box small { color: rgba(255,255,255,.66); font-weight: 800; letter-spacing: .17em; text-transform: uppercase; }
+
+    .section-header {
+      max-width: 760px;
+      margin: 0 auto 42px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--purple);
+      text-transform: uppercase;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .24em;
+      margin: 0 0 12px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .section-header p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .photo-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .photo-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .photo-grid.two { grid-template-columns: repeat(2, 1fr); }
+    .photo-grid.masonry { grid-template-columns: repeat(3, 1fr); }
+
+    .photo-card {
+      overflow: hidden;
+      border-radius: 28px;
+      background: white;
+      border: 1px solid rgba(0,0,0,.05);
+      box-shadow: 0 12px 35px rgba(35,20,8,.07);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .photo-card:hover { transform: translateY(-4px); box-shadow: 0 22px 55px rgba(35,20,8,.10); }
+    .photo-card img { width: 100%; height: 290px; object-fit: cover; }
+    .photo-card.tall img { height: 410px; }
+    .photo-card.wide { grid-column: span 2; }
+    .photo-card.wide img { height: 360px; }
+    .photo-card p { margin: 0; padding: 16px 18px 18px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .timeline-card {
+      padding: 26px;
+      border-radius: 30px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(255,255,255,.74);
+      box-shadow: 0 14px 40px rgba(30,20,12,.06);
+    }
+
+    .timeline-place {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      color: var(--purple);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .circle-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      border-radius: 18px;
+      background: rgba(77,25,121,.10);
+      font-size: 20px;
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 24px;
+      line-height: 1.15;
+      letter-spacing: -.025em;
+    }
+
+    .timeline-card p { color: var(--muted); margin: 0; }
+
+    .values-wrap {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 32px;
+      align-items: start;
+      padding: 40px;
+      border-radius: 36px;
+      background: rgba(255,255,255,.84);
+      box-shadow: 0 15px 55px rgba(56,38,20,.07);
+    }
+
+    .values-intro p { color: var(--muted); font-size: 17px; }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .value-box {
+      padding: 24px;
+      border-radius: 24px;
+      background: rgba(250,247,240,.82);
+      box-shadow: none;
+    }
+
+    .value-icon { font-size: 24px; color: var(--purple); }
+    .value-box h3 { margin-top: 12px; font-size: 20px; }
+    .value-box p { color: var(--muted); margin: 0; font-size: 15px; }
+
+    .future-card {
+      margin-top: 38px;
+      border-radius: 36px;
+      overflow: hidden;
+      background: var(--purple);
+      color: white;
+      box-shadow: 0 24px 80px rgba(77,25,121,.25);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .future-card .eyebrow { color: rgba(255,255,255,.65); }
+    .future-card p { color: rgba(255,255,255,.86); font-size: 18px; margin-top: 0; }
+    .future-card h2 { color: white; }
+
+    .closing {
+      max-width: 850px;
+      text-align: center;
+      padding-bottom: 90px;
+    }
+
+    .closing h2 {
+      color: var(--text);
+      font-size: clamp(34px, 5vw, 54px);
+    }
+
+    .closing p {
+      color: var(--muted);
+      font-size: 18px;
+      margin: 18px auto 0;
+      max-width: 720px;
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .values-wrap,
+      .future-card {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-grid.three,
+      .photo-grid.two,
+      .photo-grid.masonry,
+      .timeline,
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-card.wide { grid-column: auto; }
+      .nav-links { display: none; }
+      section { padding: 55px 18px; }
+      nav { padding: 18px; }
+      .future-card, .values-wrap { padding: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="hero-bg"></div>
+
+  <nav>
+    <a class="brand" href="#top">
+      <span class="brand-icon">✦</span>
+      <span>Meztli Isai Torres</span>
+    </a>
+    <div class="nav-links">
+      <a href="#family">Family</a>
+      <a href="#journey">Journey</a>
+      <a href="#values">Values</a>
+      <a href="#tcu">TCU</a>
+    </div>
+  </nav>
+
+  <section id="top" class="hero">
+    <div>
+      <span class="pill">TCU Freedom of Expression</span>
+      <h1>My story is still being written.</h1>
+      <p>
+        Hi, I’m Meztli Isai Torres. My life has taken me from Loma Linda to Chino Hills,
+        Irvine, Costa Mesa, Newport Harbor, and Santa Barbara. Each place has shaped a
+        different part of me: my faith, my work ethic, my friendships, and my desire to
+        build genuine connections wherever I go.
+      </p>
+      <div class="buttons">
+        <a class="button primary" href="#family">Begin the journey →</a>
+        <a class="button secondary" href="#tcu">Where I hope to go</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-grid">
+        <img src="images/family-childhood-sister.jpeg" alt="Childhood photo with my sister">
+        <img src="images/tcu-spirit.jpeg" alt="TCU student spirit photo">
+        <img src="images/basketball-team-1.jpeg" alt="Basketball team photo">
+        <img src="images/surfing-sunset.jpeg" alt="Surfing with friends">
+      </div>
+      <div class="theme-box">
+        <small>Main idea</small>
+        <h3>Growing through change</h3>
+        <p>
+          I have moved, transferred schools, started over, made mistakes, and grown from them.
+          Through it all, I have learned to stay faithful, work harder, and keep building relationships.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="family">
+    <div class="section-header">
+      <p class="eyebrow">Roots</p>
+      <h2>Family was my first foundation.</h2>
+      <p>
+        I was born in Loma Linda and grew up in Chino Hills with my mother, Priscilla Fausto,
+        her fiancé, Brandon Armstead, and my sister, Naima. Before I understood goals,
+        college, or careers, I understood what it meant to have people who supported me.
+      </p>
+    </div>
+
+    <div class="photo-grid three">
+      <div class="photo-card tall">
+        <img src="images/family-childhood-sister.jpeg" alt="Childhood photo with my sister">
+        <p>A childhood memory with my sister, Naima, and a reminder of where my story began.</p>
+      </div>
+      <div class="photo-card">
+        <img src="images/family-mom.jpeg" alt="Childhood photo with my mother">
+        <p>A childhood memory that represents the love, support, and family foundation I grew up with.</p>
+      </div>
+      <div class="photo-card tall">
+        <img src="images/family-sister-current.jpeg" alt="Recent photo with my sister">
+        <p>Growing up with my sister taught me the importance of loyalty, support, and staying close through change.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <div class="section-header">
+      <p class="eyebrow">Journey</p>
+      <h2>The places that shaped me</h2>
+      <p>
+        My life has not stayed in one place for long. Every move, school, team, and job
+        taught me something about adapting, meeting people, and becoming more responsible.
+      </p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">♥</span> Loma Linda & Chino Hills</div>
+        <h3>Where my story began</h3>
+        <p>I was born in Loma Linda and grew up in Chino Hills. This part of my life gave me my first sense of family, stability, and belonging.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">⌖</span> Irvine</div>
+        <h3>Learning to adapt</h3>
+        <p>Moving to Irvine was exciting, but it also forced me to start over socially. I did not know many people, so I had to learn how to step into unfamiliar places.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">✝</span> Middle School</div>
+        <h3>Faith becoming personal</h3>
+        <p>During middle school, my church lifegroup helped me grow in confidence and faith. Christianity became more than something I heard about; it became part of how I wanted to live.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">🏀</span> Mater Dei High School</div>
+        <h3>Faith, friendship, and basketball</h3>
+        <p>At Mater Dei, I met close friends, joined the basketball team, and continued growing in my faith. Basketball helped me understand discipline, teamwork, and commitment.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">🌊</span> Newport Harbor High School</div>
+        <h3>Starting over again</h3>
+        <p>Transferring schools was not easy, but Newport Harbor gave me a new chance to meet people. I also started surfing and golfing more, which helped me connect with others in new ways.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">🎓</span> Santa Barbara City College</div>
+        <h3>Becoming more determined</h3>
+        <p>At SBCC, I decided that my high school grades would not define me. I worked harder, earned an invitation to Phi Theta Kappa, and became Vice President of Scholarship.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">◆</span> The Ritz-Carlton Bacara</div>
+        <h3>Service and professionalism</h3>
+        <p>Working as a valet driver taught me how much first impressions matter. I learned to stay calm, communicate clearly, and make guests feel welcomed.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-place"><span class="circle-icon">✦</span> Texas Christian University</div>
+        <h3>Where I hope to go</h3>
+        <p>TCU feels like the next place where I can grow academically, spiritually, and personally. I am especially drawn to the student spirit and the business program.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <p class="eyebrow">Basketball</p>
+      <h2>Learning teamwork through the game</h2>
+      <p>
+        Basketball gave me a place to compete, build friendships, and learn accountability.
+        It taught me that being part of a team means showing up even when no one is watching.
+      </p>
+    </div>
+
+    <div class="photo-grid three">
+      <div class="photo-card">
+        <img src="images/basketball-team-1.jpeg" alt="AAU basketball team photo">
+        <p>AAU basketball introduced me to new teammates and helped me build relationships outside my usual circle.</p>
+      </div>
+      <div class="photo-card">
+        <img src="images/basketball-team-2.jpeg" alt="AAU basketball team photo">
+        <p>Being part of a team taught me to communicate, compete, and trust the people around me.</p>
+      </div>
+      <div class="photo-card">
+        <img src="images/basketball-huddle.jpeg" alt="Basketball team huddle">
+        <p>Moments like this remind me that effort and unity matter just as much as talent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-header">
+      <p class="eyebrow">Friendship & Growth</p>
+      <h2>Connection helped me become more open.</h2>
+      <p>
+        Transferring schools could have made me close myself off, but it did the opposite.
+        I learned how to keep old friendships while building new ones. Surfing, golfing,
+        traveling, and school events gave me new ways to connect with people.
+      </p>
+    </div>
+
+    <div class="photo-grid masonry">
+      <div class="photo-card tall"><img src="images/golf-sunset.jpeg" alt="Golfing at sunset"><p>Golf became one of the interests I picked up through the people around me.</p></div>
+      <div class="photo-card"><img src="images/friends-night.jpeg" alt="Friends at night"><p>Some friendships came from new schools; others stayed strong through distance and change.</p></div>
+      <div class="photo-card wide"><img src="images/surfing-sunset.jpeg" alt="Surfing with friends"><p>Surfing became a way to spend time with people while trying something outside my comfort zone.</p></div>
+      <div class="photo-card"><img src="images/surf-practice.jpeg" alt="Surf practice"><p>Learning new activities helped me become more open to unfamiliar experiences.</p></div>
+      <div class="photo-card"><img src="images/relationship.jpeg" alt="Meaningful relationship"><p>The closest relationships in my life remind me to be present, loyal, and grateful.</p></div>
+      <div class="photo-card"><img src="images/holiday-travel.jpeg" alt="Holiday travel"><p>New places have given me memories that make me appreciate how much life can change.</p></div>
+      <div class="photo-card wide"><img src="images/school-spirit.jpeg" alt="School spirit event"><p>School spirit showed me how powerful it feels to be part of a community.</p></div>
+      <div class="photo-card"><img src="images/beach-friends.jpeg" alt="Friends near the beach"><p>Friendships helped make each new chapter feel less unfamiliar.</p></div>
+      <div class="photo-card"><img src="images/graduation.jpeg" alt="Graduation"><p>Graduation felt surreal because it marked the end of a chapter I had grown into.</p></div>
+      <div class="photo-card"><img src="images/surfing-ocean.jpeg" alt="Surfing ocean"><p>The ocean became part of my life through friends, confidence, and new experiences.</p></div>
+      <div class="photo-card wide"><img src="images/formal-friends.jpeg" alt="Formal event with friends"><p>Some of my closest friendships came from moments I never expected.</p></div>
+      <div class="photo-card"><img src="images/waterfall-travel.jpeg" alt="Travel near waterfall"><p>Travel reminds me to stay curious and grateful for the world around me.</p></div>
+      <div class="photo-card"><img src="images/beach-group.jpeg" alt="Beach group"><p>The people I met helped me become more outgoing and connected.</p></div>
+      <div class="photo-card"><img src="images/community-event.jpeg" alt="Community event"><p>Being surrounded by community showed me how much belonging can shape confidence.</p></div>
+    </div>
+  </section>
+
+  <section id="values">
+    <div class="values-wrap">
+      <div class="values-intro">
+        <p class="eyebrow">Values</p>
+        <h2>What guides me now</h2>
+        <p>
+          I am not the same person I was in high school. I am more focused, more honest
+          with myself, and more determined to create a future I can be proud of.
+        </p>
+      </div>
+      <div class="values-grid">
+        <div class="value-box"><div class="value-icon">✝</div><h3>Faith</h3><p>My faith keeps me grounded and reminds me to live with humility, gratitude, and purpose.</p></div>
+        <div class="value-box"><div class="value-icon">✓</div><h3>Integrity</h3><p>I believe goals only matter if they are pursued honestly and with respect for others.</p></div>
+        <div class="value-box"><div class="value-icon">👥</div><h3>Connection</h3><p>I care about building real relationships and making people feel included.</p></div>
+        <div class="value-box"><div class="value-icon">◎</div><h3>Ambition</h3><p>I want to keep growing from my mistakes and become the best version of myself.</p></div>
+        <div class="value-box"><div class="value-icon">♡</div><h3>Service</h3><p>Whether I am working, studying, or leading, I want to help people feel valued.</p></div>
+        <div class="value-box"><div class="value-icon">⌖</div><h3>Adaptability</h3><p>Moving and transferring schools taught me how to start over without giving up.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tcu">
+    <div class="section-header">
+      <p class="eyebrow">The next chapter</p>
+      <h2>Why TCU</h2>
+      <p>
+        I started thinking seriously about TCU during my senior year of high school and
+        carried that goal into my first year of community college. Every visit made the
+        school feel more real to me. I am drawn to the campus, the school spirit, the clubs,
+        the chance to grow deeper in my faith, and the business program I am determined to join.
+      </p>
+    </div>
+
+    <div class="photo-grid two">
+      <div class="photo-card"><img src="images/tcu-spirit.jpeg" alt="TCU spirit"><p>Being around TCU students showed me the kind of energy I want in a college community.</p></div>
+      <div class="photo-card tall"><img src="images/tcu-snow.jpeg" alt="TCU campus in snow"><p>Each visit made it easier to picture myself beginning my next chapter at TCU.</p></div>
+      <div class="photo-card"><img src="images/tcu-night-game.jpeg" alt="TCU football game at night"><p>Game day showed me the pride and tradition that make TCU feel different.</p></div>
+      <div class="photo-card"><img src="images/tcu-game-day.jpeg" alt="TCU game day"><p>The student section helped me understand why people talk about TCU as a true community.</p></div>
+    </div>
+
+    <div class="future-card">
+      <div>
+        <p class="eyebrow">Future Goal</p>
+        <h2>Business, finance, and purpose</h2>
+      </div>
+      <div>
+        <p>
+          I want to continue my education at TCU because it matches the person I am trying to become.
+          I am interested in finance, but I also know that business is not only about numbers.
+          It is about trust, decision-making, communication, and the people affected by those decisions.
+        </p>
+        <p>
+          My goal is to become successful without losing the values that shaped me. I want to keep
+          working hard, stay grounded in my faith, build strong relationships, and bring a service-minded
+          attitude into college, business, and every community I become part of.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>I hope my next chapter begins at TCU.</h2>
+    <p>
+      My story has been shaped by change, but it has also been shaped by the people and values that kept me moving forward.
+      I am ready to keep growing, keep learning, and bring that same energy into the TCU community.
+    </p>
+  </section>
+</body>
+</html>
